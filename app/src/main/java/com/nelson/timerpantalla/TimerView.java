@@ -35,6 +35,13 @@ public class TimerView extends View {
             cv.drawArc(r, -90, 360 * f, true, p);
         }
         p.setColor(0xFFFFFFFF); cv.drawCircle(120, 120, 54, p);
+        drawFace(cv, p, r, col, left, done);
+        cv.restore();
+    }
+
+    /** Dibuja la carita centrada en (120,122) con radio ~38. */
+    static void drawFace(Canvas cv, Paint p, RectF r, int col, long left, boolean done) {
+        p.setStyle(Paint.Style.FILL);
         p.setColor(col);
         r.set(82, 88, 158, 156);
         cv.drawOval(r, p);
@@ -66,6 +73,5 @@ public class TimerView extends View {
             p.setStyle(Paint.Style.FILL); p.setTextSize(22); p.setFakeBoldText(true);
             cv.drawText("z z", 150, 96, p);
         }
-        cv.restore();
     }
 }

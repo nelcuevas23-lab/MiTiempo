@@ -41,7 +41,7 @@ public class BubbleService extends Service {
     static final String CH = "burbuja";
 
     WindowManager wm;
-    TimerView bubble;
+    BarView bubble;
     WindowManager.LayoutParams bp;
     LinearLayout full;
     TimerView fullTimer;
@@ -90,8 +90,8 @@ public class BubbleService extends Service {
     public int onStartCommand(Intent intent, int flags, int startId) { return START_STICKY; }
 
     void addBubble() {
-        bubble = new TimerView(this);
-        bp = new WindowManager.LayoutParams(dp(96), dp(96),
+        bubble = new BarView(this);
+        bp = new WindowManager.LayoutParams(dp(230), dp(56),
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.TRANSLUCENT);
@@ -218,8 +218,8 @@ public class BubbleService extends Service {
     }
 
     void wiggle() {
-        bubble.animate().rotation(-15).setDuration(120).withEndAction(() ->
-                bubble.animate().rotation(15).setDuration(240).withEndAction(() ->
+        bubble.animate().rotation(-4).setDuration(120).withEndAction(() ->
+                bubble.animate().rotation(4).setDuration(240).withEndAction(() ->
                         bubble.animate().rotation(0).setDuration(120).start()).start()).start();
     }
 
