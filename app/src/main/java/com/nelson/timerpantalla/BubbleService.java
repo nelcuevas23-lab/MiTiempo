@@ -91,32 +91,16 @@ public class BubbleService extends Service {
 
     void addBubble() {
         bubble = new BarView(this);
-        bp = new WindowManager.LayoutParams(dp(230), dp(56),
+        bp = new WindowManager.LayoutParams(dp(170), dp(40),
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
                 PixelFormat.TRANSLUCENT);
-        bp.gravity = Gravity.TOP | Gravity.START;
-        bp.x = Store.prefs(this).getInt("bx", dp(8));
-        bp.y = Store.prefs(this).getInt("by", dp(120));
-        bubble.setOnTouchListener(new View.OnTouchListener() {
-            float sx, sy; int ox, oy; boolean moved;
-            @Override public boolean onTouch(View v, MotionEvent e) {
-                switch (e.getAction()) {
-                    case MotionEvent.ACTION_DOWN:
-                        sx = e.getRawX(); sy = e.getRawY(); ox = bp.x; oy = bp.y; moved = false; return true;
-                    case MotionEvent.ACTION_MOVE:
-                        float dx = e.getRawX() - sx, dy = e.getRawY() - sy;
-                        if (Math.abs(dx) + Math.abs(dy) > dp(8)) moved = true;
-                        bp.x = ox + (int) dx; bp.y = oy + (int) dy;
-                        wm.updateViewLayout(bubble, bp); return true;
-                    case MotionEvent.ACTION_UP:
-                        if (moved) Store.prefs(BubbleService.this).edit().putInt("bx", bp.x).putInt("by", bp.y).apply();
-                        else startActivity(new Intent(BubbleService.this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                        return true;
-                }
-                return false;
-            }
-        });
+        // Fija arriba en el centro, justo debajo de la barra de estado, también al rotar la pantalla.
+        bp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+        bp.x = 0;
+        int sb = getResources().getIdentifier("status_bar_height", "dimen", "android");
+        bp.y = (sb > 0 ? getResources().getDimensionPixelSize(sb) : dp(24)) + dp(4);
+        bubble.setOnClickListener(v -> startActivity(new Intent(BubbleService.this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)));
         wm.addView(bubble, bp);
     }
 
