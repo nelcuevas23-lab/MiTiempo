@@ -53,7 +53,7 @@ public class MainActivity extends Activity {
         top.addView(title, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         Button adults = new Button(this);
         adults.setText("Adultos"); adults.setAllCaps(false);
-        adults.setOnClickListener(v -> askGate());
+        adults.setOnClickListener(v -> askGate(this::adultMenu));
         top.addView(adults);
         root.addView(top, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
@@ -71,7 +71,10 @@ public class MainActivity extends Activity {
         GradientDrawable gb = new GradientDrawable();
         gb.setShape(GradientDrawable.OVAL); gb.setColor(Color.WHITE);
         go.setBackground(gb);
-        go.setOnClickListener(v -> { Store.toggle(this); refresh(); });
+        go.setOnClickListener(v -> {
+            if (Store.running()) askGate(() -> { if (Store.running()) Store.toggle(this); refresh(); });
+            else { Store.toggle(this); refresh(); }
+        });
         LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(dp(130), dp(130));
         gl.topMargin = dp(12);
         root.addView(go, gl);
@@ -118,6 +121,7 @@ public class MainActivity extends Activity {
         stars.setText(sb.toString());
         stars.setTextColor(0xFFFFD23F);
         go.setText(done ? "🌙" : Store.running() ? "⏸" : "▶");
+        go.setAlpha(Store.running() ? 0.55f : 1f);
         go.setEnabled(!done);
         String st;
         if (!Store.configured()) st = "Sin conectar a la familia — toca Adultos";
@@ -136,7 +140,7 @@ public class MainActivity extends Activity {
         }
     }
 
-    void askGate() {
+    void askGate(Runnable onOk) {
         Random rnd = new Random();
         int a = 6 + rnd.nextInt(7), b = 12 + rnd.nextInt(8);
         EditText in = new EditText(this);
@@ -146,7 +150,7 @@ public class MainActivity extends Activity {
                 .setMessage("¿Cuánto es " + a + " × " + b + "?")
                 .setView(in)
                 .setPositiveButton("Entrar", (d, w) -> {
-                    if (in.getText().toString().trim().equals(String.valueOf(a * b))) adultMenu();
+                    if (in.getText().toString().trim().equals(String.valueOf(a * b))) onOk.run();
                     else Toast.makeText(this, "Respuesta incorrecta", Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton("Cancelar", null)
