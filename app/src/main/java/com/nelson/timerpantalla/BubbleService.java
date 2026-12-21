@@ -44,7 +44,7 @@ public class BubbleService extends Service {
     BarView bubble;
     WindowManager.LayoutParams bp;
     LinearLayout full;
-    TimerView fullTimer;
+    BarView fullTimer;
     LinearLayout gate;
     TextView gateQ;
     EditText gateA;
@@ -117,8 +117,8 @@ public class BubbleService extends Service {
         moon.setGravity(Gravity.CENTER);
         full.addView(moon);
 
-        fullTimer = new TimerView(this);
-        full.addView(fullTimer, new LinearLayout.LayoutParams(dp(260), dp(260)));
+        fullTimer = new BarView(this);
+        full.addView(fullTimer, new LinearLayout.LayoutParams(dp(300), dp(90)));
 
         Button adults = new Button(this);
         adults.setText("Adultos");

@@ -26,7 +26,7 @@ import android.widget.Toast;
 import java.util.Random;
 
 public class MainActivity extends Activity {
-    TimerView timer;
+    BarView timer;
     Button go;
     TextView title, status, stars;
     final Handler h = new Handler(Looper.getMainLooper());
@@ -57,10 +57,10 @@ public class MainActivity extends Activity {
         top.addView(adults);
         root.addView(top, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        timer = new TimerView(this);
-        LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1);
-        tl.topMargin = dp(12);
-        root.addView(timer, tl);
+        android.view.View sp1 = new android.view.View(this);
+        root.addView(sp1, new LinearLayout.LayoutParams(1, 0, 1));
+        timer = new BarView(this);
+        root.addView(timer, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(110)));
 
         stars = new TextView(this);
         stars.setTextSize(40); stars.setGravity(Gravity.CENTER);
@@ -78,6 +78,8 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams gl = new LinearLayout.LayoutParams(dp(130), dp(130));
         gl.topMargin = dp(12);
         root.addView(go, gl);
+        android.view.View sp2 = new android.view.View(this);
+        root.addView(sp2, new LinearLayout.LayoutParams(1, 0, 1));
 
         status = new TextView(this);
         status.setTextColor(Color.WHITE); status.setTextSize(14); status.setGravity(Gravity.CENTER);
